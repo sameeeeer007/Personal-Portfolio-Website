@@ -201,19 +201,19 @@ export default function Hero() {
           </div>
 
           <h1 className="font-['Plus_Jakarta_Sans'] text-[46px] font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-[56px]">
-            <span className="block">Ideas into</span>
-            <span className="block text-[#b784ff]">interfaces.</span>
+            <span className="block">Turning data into</span>
+            <span className="block text-[#b784ff]">intelligence.</span>
           </h1>
 
-          <p className="mt-5 max-w-[300px] font-['Poppins'] text-[14px] leading-[1.6] text-white/60">
-            A collection of projects and experiments.
+          <p className="mt-5 max-w-[300px] font-['Poppins'] text-[15px] leading-[1.6] text-white/60">
+            Exploring AI, building intelligent systems and solving real-world problems.
           </p>
 
           <a
             href="#projects"
             className="group mt-7 inline-flex items-center gap-2 rounded-[10px] border border-[#d8b4fe]/45 bg-[#be95ff] px-5 py-2.5 font-['Plus_Jakarta_Sans'] text-[13px] font-bold tracking-[0.01em] text-[#150726] shadow-[0_8px_28px_rgba(163,98,255,0.38),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ccaaff] hover:shadow-[0_12px_34px_rgba(163,98,255,0.52)]"
           >
-            <span>Explore projects</span>
+            <span>Explore my work</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </motion.div>
