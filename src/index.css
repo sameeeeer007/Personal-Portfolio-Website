@@ -127,6 +127,85 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
+/* Glossy CTA Buttons (Hero) */
+.glossy-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #d6bcff 0%,
+    #b789ff 48%,
+    #9f68f7 52%,
+    #b382ff 100%
+  );
+  border: 1px solid rgba(233, 213, 255, 0.7);
+  box-shadow:
+    0 10px 30px rgba(155, 89, 255, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 6px rgba(91, 33, 182, 0.35);
+}
+
+.glossy-cta::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 1px 1px 48% 1px;
+  border-radius: 9px 9px 40% 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.glossy-cta:hover {
+  box-shadow:
+    0 14px 38px rgba(163, 98, 255, 0.62),
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 6px rgba(91, 33, 182, 0.35);
+}
+
+.glossy-cta-secondary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(190, 149, 255, 0.26) 0%,
+    rgba(113, 39, 186, 0.22) 50%,
+    rgba(76, 29, 149, 0.28) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(216, 180, 254, 0.42);
+  box-shadow:
+    0 10px 28px rgba(88, 28, 135, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 4px rgba(17, 7, 31, 0.35);
+}
+
+.glossy-cta-secondary::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  border-radius: 9px 9px 40% 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+}
+
+.glossy-cta-secondary:hover {
+  border-color: rgba(233, 213, 255, 0.65);
+  box-shadow:
+    0 14px 36px rgba(139, 92, 246, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 4px rgba(17, 7, 31, 0.3);
+}
+
 /* Subtle continuous orbital animations (disabled cleanly for reduced motion) */
 @keyframes slow-spin {
   from {
@@ -154,9 +233,27 @@
   animation: slow-spin-reverse 36s linear infinite;
 }
 
+@keyframes core-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.core-breathe {
+  animation: core-breathe 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orbit-spin,
-  .orbit-spin-reverse {
+  .orbit-spin-reverse,
+  .core-breathe {
     animation: none;
   }
 }

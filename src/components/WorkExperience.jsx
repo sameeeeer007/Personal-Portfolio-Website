@@ -79,8 +79,9 @@ export default function WorkExperience() {
               className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#7127ba]/20 blur-[60px] transition-opacity duration-500 group-hover:opacity-90"
             />
 
-            <div className="relative flex items-start justify-between gap-10">
-              <div className="flex items-start gap-6">
+            <div className="relative">
+              {/* Header row: icon + company/role/subtitle */}
+              <div className="flex items-center gap-6">
                 {/* Clean icon badge with independent parallax */}
                 <motion.div
                   style={reduced ? undefined : { y: iconY }}
@@ -98,30 +99,53 @@ export default function WorkExperience() {
                       {item.role}
                     </span>
                   </div>
-
-                  <p className="mt-4 max-w-[780px] font-['Poppins'] text-[15px] leading-[1.75] text-[#ccd6f6]/90">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2.5">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="glass-chip rounded-md px-3 py-1 font-['Poppins'] text-[12px] font-medium text-white/85"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  {item.subtitle && (
+                    <p className="mt-1 font-['Poppins'] text-[14px] text-[#ccd6f6]/70">
+                      {item.subtitle}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              <motion.span
-                style={reduced ? undefined : { x: badgeX }}
-                className="glass-chip shrink-0 rounded-full px-4 py-1.5 font-['Poppins'] text-[12px] font-medium text-white/70"
-              >
-                {item.period}
-              </motion.span>
+              {/* Subtle divider line */}
+              <div
+                aria-hidden="true"
+                className="my-7 h-px w-full bg-white/10"
+              />
+
+              {/* Headline */}
+              {item.headline && (
+                <h4 className="font-['Poppins'] text-[22px] font-semibold tracking-[0.01em] text-white">
+                  {item.headline}
+                </h4>
+              )}
+
+              {/* Body paragraphs */}
+              <div className="mt-4 max-w-[820px] space-y-5 font-['Poppins'] text-[15px] leading-[1.75] text-[#ccd6f6]/90">
+                {item.paragraphs?.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+                {item.closingPrefix && (
+                  <p>
+                    {item.closingPrefix}
+                    <span className="font-semibold text-[#b784ff]">
+                      {item.closingHighlight}
+                    </span>
+                  </p>
+                )}
+              </div>
+
+              {/* Tags */}
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="glass-chip rounded-md px-3.5 py-1.5 font-['Poppins'] text-[12px] font-medium text-white/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.article>
         ))}

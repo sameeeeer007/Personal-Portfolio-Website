@@ -3,7 +3,14 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-function OrbitalGraphic() {
+function OrbitalGraphic({ scrollProgress, reduced }) {
+  // Reversible scroll-driven atomic assembly synchronized with Stage 1 scroll progress
+  const starOpacity = useTransform(scrollProgress, [0, 0.55, 0.92], [1, 0.65, 0.1]);
+  const starScale = useTransform(scrollProgress, [0, 0.55, 0.92], [1, 0.92, 0.68]);
+  const orbitDraw = useTransform(scrollProgress, [0, 0.25, 0.78], [1, 0.78, 0]);
+  const electronOpacity = useTransform(scrollProgress, [0, 0.18, 0.62], [1, 0.85, 0]);
+  const outerOpacity = useTransform(scrollProgress, [0, 0.45, 0.85], [1, 0.55, 0.08]);
+
   return (
     <div className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[320px] sm:w-[320px]">
       {/* Soft purple halo behind orbital atom */}
@@ -37,11 +44,13 @@ function OrbitalGraphic() {
         </defs>
 
         {/* Faint crosshair guide lines */}
-        <line x1="160" y1="22" x2="160" y2="298" stroke="#a78bfa" strokeOpacity="0.12" strokeWidth="1" />
-        <line x1="22" y1="160" x2="298" y2="160" stroke="#a78bfa" strokeOpacity="0.12" strokeWidth="1" />
+        <motion.g style={reduced ? undefined : { opacity: outerOpacity }}>
+          <line x1="160" y1="22" x2="160" y2="298" stroke="#a78bfa" strokeOpacity="0.12" strokeWidth="1" />
+          <line x1="22" y1="160" x2="298" y2="160" stroke="#a78bfa" strokeOpacity="0.12" strokeWidth="1" />
+        </motion.g>
 
-        {/* Subtle dotted outer ring */}
-        <circle
+        {/* Subtle dotted outer ring (preserves orbit-spin-reverse) */}
+        <motion.circle
           cx="160"
           cy="160"
           r="128"
@@ -50,13 +59,28 @@ function OrbitalGraphic() {
           strokeWidth="1"
           strokeDasharray="2 7"
           className="orbit-spin-reverse origin-center"
-          style={{ transformBox: 'view-box' }}
+          style={
+            reduced
+              ? { transformBox: 'view-box' }
+              : { transformBox: 'view-box', opacity: outerOpacity }
+          }
         />
 
-        {/* Rotating elliptical orbits */}
+        {/* Rotating elliptical orbits (preserves orbit-spin + adds progressive path draw) */}
         <g className="orbit-spin origin-center" style={{ transformBox: 'view-box' }}>
-          <ellipse cx="160" cy="160" rx="126" ry="48" stroke="url(#orbitLine)" strokeWidth="1.2" />
-          <ellipse
+          <motion.ellipse
+            cx="160"
+            cy="160"
+            rx="126"
+            ry="48"
+            stroke="url(#orbitLine)"
+            strokeWidth="1.2"
+            initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1.05, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            style={reduced ? undefined : { pathLength: orbitDraw }}
+          />
+          <motion.ellipse
             cx="160"
             cy="160"
             rx="126"
@@ -64,8 +88,12 @@ function OrbitalGraphic() {
             stroke="url(#orbitLine)"
             strokeWidth="1.2"
             transform="rotate(60 160 160)"
+            initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1.05, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            style={reduced ? undefined : { pathLength: orbitDraw }}
           />
-          <ellipse
+          <motion.ellipse
             cx="160"
             cy="160"
             rx="126"
@@ -73,39 +101,79 @@ function OrbitalGraphic() {
             stroke="url(#orbitLine)"
             strokeWidth="1.2"
             transform="rotate(-60 160 160)"
+            initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1.05, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
+            style={reduced ? undefined : { pathLength: orbitDraw }}
           />
 
-          {/* Glowing orbital nodes */}
-          <circle cx="286" cy="160" r="3.6" fill="#e9d5ff" />
-          <circle cx="286" cy="160" r="8" fill="#a855f7" fillOpacity="0.35" />
+          {/* Glowing orbital nodes / electrons (retains orbital motion, fades in smoothly) */}
+          <motion.g
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.65, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            style={reduced ? undefined : { opacity: electronOpacity }}
+          >
+            <circle cx="286" cy="160" r="3.6" fill="#e9d5ff" />
+            <circle cx="286" cy="160" r="8" fill="#a855f7" fillOpacity="0.35" />
 
-          <circle cx="98" cy="108" r="3" fill="#c084fc" />
-          <circle cx="98" cy="108" r="7" fill="#a855f7" fillOpacity="0.28" />
+            <circle cx="98" cy="108" r="3" fill="#c084fc" />
+            <circle cx="98" cy="108" r="7" fill="#a855f7" fillOpacity="0.28" />
 
-          <circle cx="204" cy="242" r="3" fill="#e9d5ff" />
-          <circle cx="204" cy="242" r="6.5" fill="#7c3aed" fillOpacity="0.35" />
+            <circle cx="204" cy="242" r="3" fill="#e9d5ff" />
+            <circle cx="204" cy="242" r="6.5" fill="#7c3aed" fillOpacity="0.35" />
 
-          <circle cx="116" cy="222" r="2.2" fill="#d8b4fe" fillOpacity="0.85" />
+            <circle cx="116" cy="222" r="2.2" fill="#d8b4fe" fillOpacity="0.85" />
+          </motion.g>
         </g>
 
         {/* Subtle outer sparkle dots */}
-        <g fill="#d8b4fe" opacity="0.5">
+        <motion.g
+          fill="#d8b4fe"
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 0.5 }}
+          transition={{ duration: 0.7, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          style={reduced ? undefined : { opacity: outerOpacity }}
+        >
           <path d="M276 80 L277 83 L280 84 L277 85 L276 88 L275 85 L272 84 L275 83 Z" />
           <path d="M50 232 L51 235 L54 236 L51 237 L50 240 L49 237 L46 236 L49 235 Z" />
           <path d="M262 254 L263 256 L265 257 L263 258 L262 260 L261 258 L259 257 L261 256 Z" />
           <circle cx="64" cy="90" r="1.4" />
-        </g>
+        </motion.g>
 
-        {/* Concentric core rings */}
-        <circle cx="160" cy="160" r="44" fill="url(#coreGlow)" />
-        <circle cx="160" cy="160" r="34" stroke="#a78bfa" strokeOpacity="0.32" strokeWidth="1" />
-        <circle cx="160" cy="160" r="22" stroke="#c4b5fd" strokeOpacity="0.45" strokeWidth="1" fill="rgba(26,11,46,0.65)" />
+        {/* Concentric core rings + subtle breathing glow */}
+        <motion.g
+          initial={reduced ? false : { opacity: 0, scale: 0.75 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          style={
+            reduced
+              ? { transformBox: 'view-box', transformOrigin: 'center' }
+              : {
+                  transformBox: 'view-box',
+                  transformOrigin: 'center',
+                  opacity: starOpacity,
+                  scale: starScale,
+                }
+          }
+        >
+          <circle
+            cx="160"
+            cy="160"
+            r="44"
+            fill="url(#coreGlow)"
+            className="core-breathe"
+            style={{ transformBox: 'view-box' }}
+          />
+          <circle cx="160" cy="160" r="34" stroke="#a78bfa" strokeOpacity="0.32" strokeWidth="1" />
+          <circle cx="160" cy="160" r="22" stroke="#c4b5fd" strokeOpacity="0.45" strokeWidth="1" fill="rgba(26,11,46,0.65)" />
 
-        {/* Crisp center 4-point star */}
-        <path
-          d="M160 144 C161.2 154.5, 165.5 158.8, 176 160 C165.5 161.2, 161.2 165.5, 160 176 C158.8 165.5, 154.5 161.2, 144 160 C154.5 158.8, 158.8 154.5, 160 144 Z"
-          fill="#f5f3ff"
-        />
+          {/* Crisp center 4-point star */}
+          <path
+            d="M160 144 C161.2 154.5, 165.5 158.8, 176 160 C165.5 161.2, 161.2 165.5, 160 176 C158.8 165.5, 154.5 161.2, 144 160 C154.5 158.8, 158.8 154.5, 160 144 Z"
+            fill="#f5f3ff"
+          />
+        </motion.g>
       </svg>
     </div>
   );
@@ -119,26 +187,32 @@ export default function Hero() {
   const stage2Ref = useRef(null);
   const stage3Ref = useRef(null);
 
-  // Stage 1: Three-part horizontal composition with scroll-linked depth
+  // Stage 1: Left-side staggered blur-to-focus reveal (reversible with scroll)
   const s1 = useScroll({
     target: stage1Ref,
     offset: ['start start', 'end start'],
   });
-  const s1LeftX = useTransform(s1.scrollYProgress, [0, 1], [0, -48]);
-  const s1LeftY = useTransform(s1.scrollYProgress, [0, 1], [0, -44]);
-  const s1LeftOpacity = useTransform(s1.scrollYProgress, [0, 0.65, 1], [1, 0.85, 0.08]);
+  const s1LeftOpacity = useTransform(s1.scrollYProgress, [0, 0.55, 0.92], [1, 0.72, 0]);
+  const s1LeftY = useTransform(s1.scrollYProgress, [0, 0.92], [0, 26]);
+  const s1LeftFilter = useTransform(
+    s1.scrollYProgress,
+    [0, 0.25, 0.92],
+    ['blur(0px)', 'blur(0px)', 'blur(8px)']
+  );
 
-  const s1GlowScale = useTransform(s1.scrollYProgress, [0, 1], [1, 1.38]);
-  const s1GlowOpacity = useTransform(s1.scrollYProgress, [0, 0.75, 1], [0.88, 0.55, 0.08]);
-  const s1MemojiY = useTransform(s1.scrollYProgress, [0, 1], [0, -68]);
-  const s1MemojiScale = useTransform(s1.scrollYProgress, [0, 0.65, 1], [1, 1.07, 0.86]);
-  const s1MemojiOpacity = useTransform(s1.scrollYProgress, [0, 0.6, 1], [1, 0.88, 0.08]);
-  const s1GreetingY = useTransform(s1.scrollYProgress, [0, 1], [0, -52]);
-  const s1ArrowOpacity = useTransform(s1.scrollYProgress, [0, 0.55, 1], [0.95, 0.45, 0]);
-
-  const s1RightX = useTransform(s1.scrollYProgress, [0, 1], [0, 48]);
-  const s1RightScale = useTransform(s1.scrollYProgress, [0, 0.7, 1], [1, 1.08, 0.88]);
-  const s1RightOpacity = useTransform(s1.scrollYProgress, [0, 0.65, 1], [1, 0.85, 0.08]);
+  // Subtle helper for staggered initial reveal (220ms apart, ease-out, no bounce)
+  const revealProps = (step) =>
+    reduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 25, filter: 'blur(8px)' },
+          animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+          transition: {
+            duration: 0.72,
+            delay: step * 0.22,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        };
 
   // Stage 2: Eyebrow, opposing headline lines, oval & tagline converge on scroll
   const s2 = useScroll({
@@ -179,74 +253,86 @@ export default function Hero() {
         ref={stage1Ref}
         className="relative grid min-h-screen grid-cols-1 items-center gap-12 pt-28 pb-16 lg:grid-cols-12 lg:gap-6"
       >
-        {/* Left Column: Eyebrow, Headline, Subtext & CTA */}
+        {/* Left Column: Cinematic staggered reveal (eyebrow -> line 1 -> line 2 -> description -> CTA) */}
         <motion.div
           style={
             reduced
               ? undefined
               : {
-                x: s1LeftX,
-                y: s1LeftY,
-                opacity: s1LeftOpacity,
-                willChange: 'transform, opacity',
-              }
+                  y: s1LeftY,
+                  opacity: s1LeftOpacity,
+                  filter: s1LeftFilter,
+                  willChange: 'transform, opacity, filter',
+                }
           }
           className="relative z-10 flex flex-col items-start lg:col-span-4"
         >
-          <div className="mb-5 flex items-center gap-3">
+          <motion.div {...revealProps(0)} className="mb-5 flex items-center gap-3">
             <span className="h-px w-6 bg-[#9857d3]/80" aria-hidden="true" />
             <span className="font-['Plus_Jakarta_Sans'] text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b4aec8]">
               Personal Portfolio
             </span>
-          </div>
+          </motion.div>
 
           <h1 className="font-['Plus_Jakarta_Sans'] text-[46px] font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-[56px]">
-            <span className="block">Turning data into</span>
-            <span className="block text-[#b784ff]">intelligence.</span>
+            <motion.span {...revealProps(1)} className="block">
+              Turning data into
+            </motion.span>
+            <motion.span {...revealProps(2)} className="block text-[#b784ff]">
+              intelligence.
+            </motion.span>
           </h1>
 
-          <p className="mt-5 max-w-[300px] font-['Poppins'] text-[15px] leading-[1.6] text-white/60">
-            Exploring AI, building intelligent systems and solving real-world problems.
-          </p>
-
-          <a
-            href="#projects"
-            className="group mt-7 inline-flex items-center gap-2 rounded-[10px] border border-[#d8b4fe]/45 bg-[#be95ff] px-5 py-2.5 font-['Plus_Jakarta_Sans'] text-[13px] font-bold tracking-[0.01em] text-[#150726] shadow-[0_8px_28px_rgba(163,98,255,0.38),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ccaaff] hover:shadow-[0_12px_34px_rgba(163,98,255,0.52)]"
+          <motion.p
+            {...revealProps(3)}
+            className="mt-5 max-w-[300px] font-['Poppins'] text-[15px] leading-[1.6] text-white/60"
           >
-            <span>Explore my work</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+            Exploring AI, building intelligent systems and solving real-world problems.
+          </motion.p>
+
+          <div className="mt-7 flex flex-col items-start gap-3.5">
+            <motion.a
+              {...revealProps(4)}
+              href="#projects"
+              className="glossy-cta group inline-flex items-center justify-between gap-2.5 rounded-[11px] px-5 py-2.5 font-['Plus_Jakarta_Sans'] text-[13px] font-bold tracking-[0.01em] text-[#150726] transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <span className="relative z-10">Explore my work</span>
+              <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
+
+            <motion.a
+              {...revealProps(5)}
+              href={portfolioData.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glossy-cta-secondary group inline-flex items-center justify-between gap-2.5 rounded-[11px] px-5 py-2.5 font-['Plus_Jakarta_Sans'] text-[13px] font-semibold tracking-[0.01em] text-[#f3e8ff] transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <span className="relative z-10">View Resume</span>
+              <ArrowUpRight className="relative z-10 h-4 w-4 text-[#d8b4fe] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
+          </div>
         </motion.div>
 
-        {/* Center Column: Memoji, Purple Glow, Greeting & Arrow pointing to top of head */}
+        {/* Center Column: Static visual anchor (Memoji, glow, greeting & curved arrow unchanged) */}
         <div className="relative flex flex-col items-center justify-center lg:col-span-4">
-          <motion.div
+          <div
             aria-hidden="true"
-            style={reduced ? undefined : { scale: s1GlowScale, opacity: s1GlowOpacity }}
             className="ambient-glow left-1/2 top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 opacity-90"
           />
 
           <div className="relative z-10 flex flex-col items-center">
             {/* Greeting + curved arrow pointing down-left toward top of Memoji head */}
-            <motion.div
-              style={
-                reduced
-                  ? undefined
-                  : { y: s1GreetingY, opacity: s1MemojiOpacity }
-              }
-              className="relative mb-2 flex items-center translate-x-6 sm:translate-x-14"
-            >
+            <div className="relative mb-2 flex items-center translate-x-6 sm:translate-x-14">
               <p className="font-['Preahvihear'] text-[18px] tracking-[-0.02em] text-white sm:text-[20px] translate-x-4">
                 {hero.greetingPrefix}{' '}
                 <span className="text-[#a362ff]">{hero.name}</span>
               </p>
 
               {/* Curved arrow pointing from left of greeting inward toward the Memoji's head */}
-              <motion.svg
+              <svg
                 viewBox="0 0 88 80"
                 fill="none"
                 aria-hidden="true"
-                style={reduced ? undefined : { opacity: s1ArrowOpacity }}
                 className="pointer-events-none absolute -left-[62px] top-[12px] h-[74px] w-[82px]"
               >
                 <path
@@ -264,23 +350,11 @@ export default function Hero() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-              </motion.svg>
-            </motion.div>
+              </svg>
+            </div>
 
             {/* Memoji + Purple Halo */}
-            <motion.div
-              style={
-                reduced
-                  ? undefined
-                  : {
-                    y: s1MemojiY,
-                    scale: s1MemojiScale,
-                    opacity: s1MemojiOpacity,
-                    willChange: 'transform, opacity',
-                  }
-              }
-              className="relative flex h-[280px] w-[280px] shrink-0 items-center justify-center sm:h-[310px] sm:w-[310px]"
-            >
+            <div className="relative flex h-[280px] w-[280px] shrink-0 items-center justify-center sm:h-[310px] sm:w-[310px]">
               <img
                 src="/assets/hero-glow.svg"
                 alt=""
@@ -292,26 +366,14 @@ export default function Hero() {
                 alt="Stylized developer memoji avatar"
                 className="relative z-10 h-[238px] w-[176px] -translate-y-1 object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)] sm:h-[260px] sm:w-[194px]"
               />
-            </motion.div>
+            </div>
           </div>
         </div>
 
-        {/* Right Column: Animated Orbital Atom Graphic */}
-        <motion.div
-          style={
-            reduced
-              ? undefined
-              : {
-                x: s1RightX,
-                scale: s1RightScale,
-                opacity: s1RightOpacity,
-                willChange: 'transform, opacity',
-              }
-          }
-          className="relative z-10 flex items-center justify-center lg:col-span-4"
-        >
-          <OrbitalGraphic />
-        </motion.div>
+        {/* Right Column: Existing Nucleus with Atomic Assembly layered on top */}
+        <div className="relative z-10 flex items-center justify-center lg:col-span-4">
+          <OrbitalGraphic scrollProgress={s1.scrollYProgress} reduced={reduced} />
+        </div>
       </div>
 
       {/* Stage 2: Headline & tagline with opposing horizontal parallax */}
@@ -403,20 +465,24 @@ export default function Hero() {
           </span>
         </motion.h2>
 
-        <motion.p
+        <motion.div
           style={
             reduced
               ? undefined
               : { y: s3SubY, opacity: s3SubOpacity, willChange: 'transform, opacity' }
           }
-          className="mt-3 flex flex-wrap items-center gap-2 font-['Preahvihear'] text-[18px] tracking-[0.015em] text-white/95 sm:text-[20px]"
+          className="mt-3 font-['Preahvihear'] text-[18px] leading-[1.6] tracking-[0.015em] text-white/95 sm:text-[20px]"
         >
-          <span>{hero.designationPrefix}</span>
-          <span className="text-[#a362ff]">{hero.institute}</span>
-          <span className="glass-chip ml-2 inline-flex items-center rounded-full px-3.5 py-1 font-['Poppins'] text-[12px] font-medium tracking-[0.04em] text-[#ccd6f6]">
-            {hero.cgpa}
-          </span>
-        </motion.p>
+          <p>{hero.designationPrefix}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-2">
+            <span>
+              at <span className="text-[#a362ff]">{hero.institute}</span>
+            </span>
+            <span className="glass-chip ml-1 inline-flex items-center rounded-full px-3.5 py-1 font-['Poppins'] text-[12px] font-medium tracking-[0.04em] text-[#ccd6f6]">
+              {hero.cgpa}
+            </span>
+          </p>
+        </motion.div>
 
         <motion.div
           style={
@@ -424,7 +490,7 @@ export default function Hero() {
               ? undefined
               : { y: s3BioY, opacity: s3BioOpacity, willChange: 'transform, opacity' }
           }
-          className="mt-12 space-y-2 font-['Preahvihear'] text-[18px] leading-[1.7] tracking-[0.015em] text-white/90 sm:text-[20px]"
+          className="mt-12 space-y-6 font-['Preahvihear'] text-[18px] leading-[1.7] tracking-[0.015em] text-white/90 sm:text-[20px]"
         >
           {hero.bio.map((line) => (
             <p key={line}>{line}</p>

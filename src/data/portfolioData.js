@@ -6,6 +6,8 @@
 export const portfolioData = {
   brand: 'Portfolio',
 
+  resumeUrl: 'https://drive.google.com/file/d/102hWa3regzcI8XyYZ2I9aMk5iuqCkLLA/view?usp=sharing',
+
   navLinks: [
     { label: 'Home', href: '#home' },
     { label: 'Projects', href: '#projects' },
@@ -22,13 +24,13 @@ export const portfolioData = {
     headlineSuffix: '...',
     subCaption: 'Because great models begin with well-understood data.',
     roleHeadline: "I'm an AI & Data Science Engineer.",
-    designationPrefix: 'Pursuing B.Tech in Data Science & Engineering at',
-    institute: 'MIT Manipal',
+    designationPrefix: 'Pursuing B.Tech in Data Science & Engineering',
+    institute: 'MIT Manipal.',
     cgpa: 'CGPA: 8.3',
     bio: [
-      'A Data Science and Engineering student at Manipal Institute of Technology, Manipal (CGPA 8.3).',
-      'Focused on Artificial Intelligence, Generative AI, Machine Learning, and practical Data Science systems.',
-      'Also serving as General Secretary of Goonj, the Hindi Literary and Debate Club at MIT Manipal.',
+      "I'm a final-year engineering student exploring the intersection of artificial intelligence, data, and business problem-solving.",
+      'Driven by curiosity, I enjoy building intelligent systems, exploring Generative AI and Machine Learning, and uncovering meaningful insights through Data Analytics.',
+      'I bring together technical knowledge, analytical thinking, collaboration, and a strong sense of ownership to turn complex challenges into meaningful solutions.',
     ],
   },
 
@@ -38,10 +40,21 @@ export const portfolioData = {
       {
         company: 'SmartScore',
         role: 'AI Data Annotation Intern',
-        period: 'Dates to be added',
-        description:
-          'Worked on AI data annotation workflows to help prepare high-quality labeled datasets for model training and evaluation. Detailed responsibilities, tools, and outcomes will be added once finalized.',
-        tags: ['Data Annotation', 'AI Datasets', 'Quality Assurance'],
+        subtitle: 'EdTech · Artificial Intelligence',
+        headline: 'Making AI assessments more reliable.',
+        paragraphs: [
+          'At SmartScore, I explored how human expertise can improve the accuracy and reliability of AI-driven educational assessments. My work involved reviewing automated evaluations, identifying ambiguous responses, and ensuring consistency with grading rubrics.',
+        ],
+        closingPrefix:
+          'Through structured feedback, error analysis, and quality evaluation, I helped achieve AI grading accuracy of ',
+        closingHighlight: 'up to 94%.',
+        tags: [
+          'AI Evaluation',
+          'Human-in-the-Loop',
+          'Data Annotation',
+          'Human Feedback',
+          'Quality Assurance',
+        ],
       },
     ],
   },
@@ -53,14 +66,27 @@ export const portfolioData = {
         id: 'apex-intelligence',
         category: 'Featured Project',
         title: 'Apex Intelligence',
-        shortMark: 'AI',
-        emblemLabel: 'RAG • Compliance',
-        iconKey: 'shield-check',
-        description:
-          'An EPC document intelligence and compliance auditing system powered by Retrieval-Augmented Generation (RAG). Designed to help parse technical documentation, retrieve grounded context, and support compliance checks.',
-        tags: ['RAG', 'Generative AI', 'Document Intelligence'],
+        badge: 'The Economic Times Hackathon Project',
+        visualImage: '/assets/rag-logo.jpg',
+        visualAlt: 'RAG — Retrieval-Augmented Generation logo',
+        descriptionParts: [
+          'A Generative AI-powered knowledge and compliance agent that transforms complex engineering documentation into actionable intelligence. Leveraging Retrieval-Augmented Generation (RAG), it delivers citation-backed responses and features ',
+          { highlight: 'one-click compliance auditing' },
+          ' to identify technical discrepancies and automate compliance checks.',
+        ],
+        tags: [
+          'Python',
+          'Generative AI',
+          'RAG',
+          'LLMs',
+          'FastAPI',
+          'ChromaDB',
+          'Sentence Transformers',
+          'Llama 3.3',
+          'Semantic Search',
+        ],
         githubUrl: '',
-        demoUrl: '',
+        hideDemoLink: true,
       },
       {
         id: 'trading-forecasting',

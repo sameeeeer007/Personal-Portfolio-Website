@@ -55,9 +55,8 @@ function ProjectRow({ project, isReversed }) {
       <motion.div
         aria-hidden="true"
         style={reduced ? undefined : { scale: glowScale }}
-        className={`ambient-glow top-1/2 h-[420px] w-[420px] -translate-y-1/2 opacity-60 ${
-          isReversed ? 'left-[4%]' : 'right-[4%]'
-        }`}
+        className={`ambient-glow top-1/2 h-[420px] w-[420px] -translate-y-1/2 opacity-60 ${isReversed ? 'left-[4%]' : 'right-[4%]'
+          }`}
       />
 
       {/* Text & Glass Card Column (7 cols, overlapping visual panel) */}
@@ -66,38 +65,55 @@ function ProjectRow({ project, isReversed }) {
           reduced
             ? undefined
             : {
-                x: textX,
-                y: textY,
-                opacity: textOpacity,
-                willChange: 'transform, opacity',
-              }
+              x: textX,
+              y: textY,
+              opacity: textOpacity,
+              willChange: 'transform, opacity',
+            }
         }
-        className={`relative z-20 col-span-7 ${
-          isReversed ? 'order-2 text-right' : 'order-1 text-left'
-        }`}
+        className={`relative z-20 col-span-7 ${isReversed ? 'order-2 text-right' : 'order-1 text-left'
+          }`}
       >
         <p className="font-['Poppins'] text-[15px] font-semibold tracking-[0.02em] text-[#9857d3]">
           {project.category}
         </p>
-        <h3 className="mt-1 font-['Poppins'] text-[30px] font-semibold leading-[1.2] tracking-[0.01em] text-[#ccd6f6]">
-          {project.title}
-        </h3>
+        <div
+          className={`mt-1 flex flex-wrap items-center gap-3 ${isReversed ? 'justify-end' : 'justify-start'
+            }`}
+        >
+          <h3 className="font-['Poppins'] text-[30px] font-semibold leading-[1.2] tracking-[0.01em] text-[#ccd6f6]">
+            {project.title}
+          </h3>
+          {project.badge && (
+            <span className="glass-chip rounded-full px-3.5 py-1 font-['Poppins'] text-[12px] font-medium tracking-[0.01em] text-[#d8b4fe]">
+              {project.badge}
+            </span>
+          )}
+        </div>
 
         <div
-          className={`project-glass-card mt-6 rounded-[14px] px-7 py-6 shadow-[0_14px_40px_rgba(0,0,0,0.28)] ${
-            isReversed ? '-ml-16' : '-mr-16'
-          }`}
+          className={`project-glass-card mt-6 rounded-[14px] px-7 py-6 shadow-[0_14px_40px_rgba(0,0,0,0.28)] ${isReversed ? '-ml-16' : '-mr-16'
+            }`}
         >
           <p className="font-['Poppins'] text-[15px] font-medium leading-[1.68] text-[#ccd6f6]">
-            {project.description}
+            {project.descriptionParts
+              ? project.descriptionParts.map((part, idx) =>
+                typeof part === 'string' ? (
+                  part
+                ) : (
+                  <span key={idx} className="font-semibold text-[#b784ff]">
+                    {part.highlight}
+                  </span>
+                )
+              )
+              : project.description}
           </p>
         </div>
 
         {/* Tags & Link Icons */}
         <div
-          className={`mt-5 flex flex-wrap items-center gap-3 ${
-            isReversed ? 'justify-end' : 'justify-start'
-          }`}
+          className={`mt-5 flex flex-wrap items-center gap-3 ${isReversed ? 'justify-end' : 'justify-start'
+            }`}
         >
           {project.tags.map((tag) => (
             <span
@@ -109,9 +125,8 @@ function ProjectRow({ project, isReversed }) {
           ))}
 
           <div
-            className={`flex items-center gap-3 ${
-              isReversed ? 'mr-3' : 'ml-3'
-            }`}
+            className={`flex items-center gap-3 ${isReversed ? 'mr-3' : 'ml-3'
+              }`}
           >
             {project.githubUrl ? (
               <a
@@ -132,24 +147,25 @@ function ProjectRow({ project, isReversed }) {
               </span>
             )}
 
-            {project.demoUrl ? (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.title} live demo`}
-                className="text-white/80 transition-colors hover:text-[#a362ff]"
-              >
-                <ExternalLink className="h-[19px] w-[19px]" />
-              </a>
-            ) : (
-              <span
-                title="Live link to be added"
-                className="cursor-default text-white/30"
-              >
-                <ExternalLink className="h-[19px] w-[19px]" />
-              </span>
-            )}
+            {!project.hideDemoLink &&
+              (project.demoUrl ? (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} live demo`}
+                  className="text-white/80 transition-colors hover:text-[#a362ff]"
+                >
+                  <ExternalLink className="h-[19px] w-[19px]" />
+                </a>
+              ) : (
+                <span
+                  title="Live link to be added"
+                  className="cursor-default text-white/30"
+                >
+                  <ExternalLink className="h-[19px] w-[19px]" />
+                </span>
+              ))}
           </div>
         </div>
       </motion.div>
@@ -160,15 +176,14 @@ function ProjectRow({ project, isReversed }) {
           reduced
             ? undefined
             : {
-                x: panelX,
-                scale: panelScale,
-                opacity: panelOpacity,
-                willChange: 'transform, opacity',
-              }
+              x: panelX,
+              scale: panelScale,
+              opacity: panelOpacity,
+              willChange: 'transform, opacity',
+            }
         }
-        className={`relative z-10 col-span-5 ${
-          isReversed ? 'order-1' : 'order-2'
-        }`}
+        className={`relative z-10 col-span-5 ${isReversed ? 'order-1' : 'order-2'
+          }`}
       >
         <div className="glass-panel group relative flex h-[320px] w-full items-center justify-center overflow-hidden rounded-[14px]">
           {/* Subtle geometric grid */}
@@ -199,21 +214,31 @@ function ProjectRow({ project, isReversed }) {
             className="pointer-events-none absolute h-[150px] w-[150px] rounded-full border border-dashed border-[#a362ff]/35"
           />
 
-          {/* Emblem Core with vertical parallax */}
+          {/* Emblem Core or Custom Project Image with vertical parallax */}
           <motion.div
             style={reduced ? undefined : { y: coreY }}
             className="relative z-10 flex flex-col items-center gap-4"
           >
-            <div className="relative flex h-[92px] w-[92px] items-center justify-center rounded-[22px] border border-[#a362ff]/45 bg-gradient-to-br from-[#38126d] via-[#1f0a3a] to-[#130428] shadow-[0_0_40px_rgba(113,39,186,0.65)] transition-transform duration-300 group-hover:-translate-y-1">
-              <Icon className="h-10 w-10 text-[#d8b4fe]" strokeWidth={1.65} />
-              <span className="absolute -bottom-2 -right-2 rounded-md border border-[#a362ff]/50 bg-[#11071f] px-1.5 py-0.5 font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-wider text-[#a362ff]">
-                {project.shortMark}
-              </span>
-            </div>
+            {project.visualImage ? (
+              <img
+                src={project.visualImage}
+                alt={project.visualAlt || project.title}
+                className="h-[155px] w-[155px] rounded-[24px] object-contain mix-blend-lighten transition-transform duration-300 group-hover:-translate-y-1"
+              />
+            ) : (
+              <>
+                <div className="relative flex h-[92px] w-[92px] items-center justify-center rounded-[22px] border border-[#a362ff]/45 bg-gradient-to-br from-[#38126d] via-[#1f0a3a] to-[#130428] shadow-[0_0_40px_rgba(113,39,186,0.65)] transition-transform duration-300 group-hover:-translate-y-1">
+                  <Icon className="h-10 w-10 text-[#d8b4fe]" strokeWidth={1.65} />
+                  <span className="absolute -bottom-2 -right-2 rounded-md border border-[#a362ff]/50 bg-[#11071f] px-1.5 py-0.5 font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-wider text-[#a362ff]">
+                    {project.shortMark}
+                  </span>
+                </div>
 
-            <span className="rounded-full border border-[#a362ff]/25 bg-[#11071f]/80 px-4 py-1 font-['Poppins'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#ccd6f6]/85">
-              {project.emblemLabel}
-            </span>
+                <span className="rounded-full border border-[#a362ff]/25 bg-[#11071f]/80 px-4 py-1 font-['Poppins'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#ccd6f6]/85">
+                  {project.emblemLabel}
+                </span>
+              </>
+            )}
           </motion.div>
         </div>
       </motion.div>
