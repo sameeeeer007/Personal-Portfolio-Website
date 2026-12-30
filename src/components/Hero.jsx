@@ -150,11 +150,11 @@ function OrbitalGraphic({ scrollProgress, reduced }) {
             reduced
               ? { transformBox: 'view-box', transformOrigin: 'center' }
               : {
-                  transformBox: 'view-box',
-                  transformOrigin: 'center',
-                  opacity: starOpacity,
-                  scale: starScale,
-                }
+                transformBox: 'view-box',
+                transformOrigin: 'center',
+                opacity: starOpacity,
+                scale: starScale,
+              }
           }
         >
           <circle
@@ -194,25 +194,20 @@ export default function Hero() {
   });
   const s1LeftOpacity = useTransform(s1.scrollYProgress, [0, 0.55, 0.92], [1, 0.72, 0]);
   const s1LeftY = useTransform(s1.scrollYProgress, [0, 0.92], [0, 26]);
-  const s1LeftFilter = useTransform(
-    s1.scrollYProgress,
-    [0, 0.25, 0.92],
-    ['blur(0px)', 'blur(0px)', 'blur(8px)']
-  );
 
   // Subtle helper for staggered initial reveal (220ms apart, ease-out, no bounce)
   const revealProps = (step) =>
     reduced
       ? {}
       : {
-          initial: { opacity: 0, y: 25, filter: 'blur(8px)' },
-          animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-          transition: {
-            duration: 0.72,
-            delay: step * 0.22,
-            ease: [0.22, 1, 0.36, 1],
-          },
-        };
+        initial: { opacity: 0, y: 25, filter: 'blur(8px)' },
+        animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+        transition: {
+          duration: 0.72,
+          delay: step * 0.22,
+          ease: [0.22, 1, 0.36, 1],
+        },
+      };
 
   // Stage 2: Eyebrow, opposing headline lines, oval & tagline converge on scroll
   const s2 = useScroll({
@@ -261,8 +256,6 @@ export default function Hero() {
               : {
                   y: s1LeftY,
                   opacity: s1LeftOpacity,
-                  filter: s1LeftFilter,
-                  willChange: 'transform, opacity, filter',
                 }
           }
           className="relative z-10 flex flex-col items-start lg:col-span-4"
@@ -384,7 +377,7 @@ export default function Hero() {
           style={
             reduced
               ? undefined
-              : { y: s2EyebrowY, opacity: s2EyebrowOpacity, willChange: 'transform, opacity' }
+              : { y: s2EyebrowY, opacity: s2EyebrowOpacity }
           }
           className="mb-3 font-['Preahvihear'] text-[17px] tracking-[0.02em] text-white underline underline-offset-4 decoration-white/60 sm:text-[18px]"
         >
@@ -395,7 +388,7 @@ export default function Hero() {
           style={
             reduced
               ? undefined
-              : { scale: s2HeadlineScale, opacity: s2HeadlineOpacity, willChange: 'transform, opacity' }
+              : { scale: s2HeadlineScale, opacity: s2HeadlineOpacity }
           }
           className="font-['Preahvihear'] text-[38px] leading-[1.2] tracking-[0.01em] text-white sm:text-[50px] md:text-[56px]"
         >
@@ -428,7 +421,7 @@ export default function Hero() {
           style={
             reduced
               ? undefined
-              : { y: s2CaptionY, opacity: s2CaptionOpacity, willChange: 'transform, opacity' }
+              : { y: s2CaptionY, opacity: s2CaptionOpacity }
           }
           className="mt-6 font-['Preahvihear'] text-[13px] tracking-[0.02em] text-white/70 sm:text-[14px]"
         >
@@ -450,7 +443,6 @@ export default function Hero() {
                 scale: s3RoleScale,
                 opacity: s3RoleOpacity,
                 transformOrigin: 'left center',
-                willChange: 'transform, opacity',
               }
           }
           className="font-['Preahvihear'] text-[36px] leading-[1.2] tracking-[0.015em] text-white sm:text-[46px]"
@@ -468,7 +460,7 @@ export default function Hero() {
           style={
             reduced
               ? undefined
-              : { y: s3SubY, opacity: s3SubOpacity, willChange: 'transform, opacity' }
+              : { y: s3SubY, opacity: s3SubOpacity }
           }
           className="mt-3 font-['Preahvihear'] text-[18px] leading-[1.6] tracking-[0.015em] text-white/95 sm:text-[20px]"
         >
@@ -487,7 +479,7 @@ export default function Hero() {
           style={
             reduced
               ? undefined
-              : { y: s3BioY, opacity: s3BioOpacity, willChange: 'transform, opacity' }
+              : { y: s3BioY, opacity: s3BioOpacity }
           }
           className="mt-12 space-y-6 font-['Preahvihear'] text-[18px] leading-[1.7] tracking-[0.015em] text-white/90 sm:text-[20px]"
         >

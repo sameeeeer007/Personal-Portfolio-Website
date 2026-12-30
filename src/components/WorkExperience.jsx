@@ -40,7 +40,7 @@ export default function WorkExperience() {
         style={
           reduced
             ? undefined
-            : { y: headingY, opacity: headingOpacity, willChange: 'transform, opacity' }
+            : { y: headingY, opacity: headingOpacity }
         }
         className="relative z-10 font-['Preahvihear'] text-[40px] tracking-[0.02em] text-white"
       >
@@ -55,11 +55,10 @@ export default function WorkExperience() {
               reduced
                 ? undefined
                 : {
-                    scale: cardScale,
-                    y: cardY,
-                    opacity: cardOpacity,
-                    willChange: 'transform, opacity',
-                  }
+                  scale: cardScale,
+                  y: cardY,
+                  opacity: cardOpacity,
+                }
             }
             className="exp-card-surface group relative overflow-hidden rounded-[16px] border border-[#4f228d]/45 p-10 transition-colors duration-300 hover:border-[#9857d3]/60"
           >
@@ -75,7 +74,11 @@ export default function WorkExperience() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#7127ba]/20 blur-[60px] transition-opacity duration-500 group-hover:opacity-90"
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full transition-opacity duration-500 group-hover:opacity-90"
+              style={{
+                background:
+                  'radial-gradient(circle at center, rgba(113, 39, 186, 0.28) 0%, rgba(113, 39, 186, 0.08) 48%, rgba(17, 7, 31, 0) 75%)',
+              }}
             />
 
             <div className="relative">

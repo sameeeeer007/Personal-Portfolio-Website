@@ -13,7 +13,9 @@ export default function Navbar() {
 
     if (sections.length === 0) return;
 
-    const handleScroll = () => {
+    let ticking = false;
+
+    const updateActive = () => {
       const scrollPos = window.scrollY + window.innerHeight * 0.3;
       let current = '#home';
 
@@ -31,9 +33,17 @@ export default function Navbar() {
       }
 
       setActiveSection(current);
+      ticking = false;
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -63,9 +73,8 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setActiveSection(link.href)}
-              className={`relative rounded-full px-4 py-1.5 font-['Plus_Jakarta_Sans'] text-[14px] font-semibold tracking-[0.015em] transition-colors duration-200 sm:px-6 sm:text-[15px] ${
-                isActive ? 'text-white' : 'text-white/75 hover:text-white'
-              }`}
+              className={`relative rounded-full px-4 py-1.5 font-['Plus_Jakarta_Sans'] text-[14px] font-semibold tracking-[0.015em] transition-colors duration-200 sm:px-6 sm:text-[15px] ${isActive ? 'text-white' : 'text-white/75 hover:text-white'
+                }`}
             >
               {isActive && (
                 <motion.span

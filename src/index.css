@@ -36,27 +36,25 @@
   }
 }
 
-/* Ambient purple radial glows matching the portfolio palette */
+/* Ambient purple radial glows matching the portfolio palette (soft gradient, no live blur pass) */
 .ambient-glow {
   pointer-events: none;
   position: absolute;
   border-radius: 9999px;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    #763cac 0%,
-    rgba(50, 15, 133, 0.45) 45%,
-    rgba(17, 7, 31, 0) 100%
+    rgba(118, 60, 172, 0.78) 0%,
+    rgba(88, 36, 152, 0.42) 32%,
+    rgba(50, 15, 133, 0.16) 58%,
+    rgba(17, 7, 31, 0) 82%
   );
-  filter: blur(42px);
 }
 
 /* Reusable Floating Glossy Glass Capsule Navbar */
 .glass-nav {
-  background: linear-gradient(
-    180deg,
-    rgba(42, 26, 68, 0.62) 0%,
-    rgba(22, 11, 38, 0.54) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(42, 26, 68, 0.62) 0%,
+      rgba(22, 11, 38, 0.54) 100%);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -69,12 +67,10 @@
 
 /* Reusable Glassmorphism Panel (Experience, Projects, Contact) */
 .glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(46, 20, 82, 0.48) 0%,
-    rgba(23, 9, 44, 0.42) 55%,
-    rgba(19, 6, 36, 0.52) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(46, 20, 82, 0.48) 0%,
+      rgba(23, 9, 44, 0.42) 55%,
+      rgba(19, 6, 36, 0.52) 100%);
   backdrop-filter: blur(20px) saturate(135%);
   -webkit-backdrop-filter: blur(20px) saturate(135%);
   border: 1px solid rgba(196, 155, 255, 0.16);
@@ -83,24 +79,20 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Reusable Glass Chip / Badge */
+/* Reusable Glass Chip / Badge (sits inside already-blurred parent cards) */
 .glass-chip {
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(200, 170, 255, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 /* Figma Work Experience card gradient surface enhanced with subtle glass */
 .exp-card-surface {
-  background: linear-gradient(
-    137.87deg,
-    rgba(19, 4, 40, 0.72) 15%,
-    rgba(37, 16, 67, 0.6) 58%,
-    rgba(56, 18, 109, 0.56) 92%,
-    rgba(25, 6, 52, 0.68) 120%
-  );
+  background: linear-gradient(137.87deg,
+      rgba(19, 4, 40, 0.72) 15%,
+      rgba(37, 16, 67, 0.6) 58%,
+      rgba(56, 18, 109, 0.56) 92%,
+      rgba(25, 6, 52, 0.68) 120%);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid rgba(196, 155, 255, 0.18);
@@ -111,14 +103,12 @@
 
 /* Figma Featured Project overlapping glass description card */
 .project-glass-card {
-  background: radial-gradient(
-    120% 180% at 15% 20%,
-    rgba(105, 59, 147, 0.38) 0%,
-    rgba(106, 92, 171, 0.25) 28%,
-    rgba(107, 125, 195, 0.15) 55%,
-    rgba(110, 191, 244, 0.07) 80%,
-    rgba(70, 144, 212, 0.02) 100%
-  );
+  background: radial-gradient(120% 180% at 15% 20%,
+      rgba(105, 59, 147, 0.38) 0%,
+      rgba(106, 92, 171, 0.25) 28%,
+      rgba(107, 125, 195, 0.15) 55%,
+      rgba(110, 191, 244, 0.07) 80%,
+      rgba(70, 144, 212, 0.02) 100%);
   backdrop-filter: blur(26px) saturate(140%);
   -webkit-backdrop-filter: blur(26px) saturate(140%);
   border: 1px solid rgba(196, 155, 255, 0.22);
@@ -131,13 +121,11 @@
 .glossy-cta {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #d6bcff 0%,
-    #b789ff 48%,
-    #9f68f7 52%,
-    #b382ff 100%
-  );
+  background: linear-gradient(180deg,
+      #d6bcff 0%,
+      #b789ff 48%,
+      #9f68f7 52%,
+      #b382ff 100%);
   border: 1px solid rgba(233, 213, 255, 0.7);
   box-shadow:
     0 10px 30px rgba(155, 89, 255, 0.45),
@@ -152,11 +140,9 @@
   position: absolute;
   inset: 1px 1px 48% 1px;
   border-radius: 9px 9px 40% 40%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.08) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
 }
 
 .glossy-cta:hover {
@@ -170,12 +156,10 @@
 .glossy-cta-secondary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    rgba(190, 149, 255, 0.26) 0%,
-    rgba(113, 39, 186, 0.22) 50%,
-    rgba(76, 29, 149, 0.28) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(190, 149, 255, 0.26) 0%,
+      rgba(113, 39, 186, 0.22) 50%,
+      rgba(76, 29, 149, 0.28) 100%);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid rgba(216, 180, 254, 0.42);
@@ -191,11 +175,9 @@
   position: absolute;
   inset: 1px 1px 50% 1px;
   border-radius: 9px 9px 40% 40%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.02) 100%);
 }
 
 .glossy-cta-secondary:hover {
@@ -211,6 +193,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -220,6 +203,7 @@
   from {
     transform: rotate(360deg);
   }
+
   to {
     transform: rotate(0deg);
   }
@@ -234,11 +218,13 @@
 }
 
 @keyframes core-breathe {
+
   0%,
   100% {
     opacity: 0.72;
     transform: scale(0.96);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.06);
@@ -251,6 +237,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .orbit-spin,
   .orbit-spin-reverse,
   .core-breathe {

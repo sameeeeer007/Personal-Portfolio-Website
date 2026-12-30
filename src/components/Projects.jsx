@@ -68,7 +68,6 @@ function ProjectRow({ project, isReversed }) {
               x: textX,
               y: textY,
               opacity: textOpacity,
-              willChange: 'transform, opacity',
             }
         }
         className={`relative z-20 col-span-7 ${isReversed ? 'order-2 text-right' : 'order-1 text-left'
@@ -179,7 +178,6 @@ function ProjectRow({ project, isReversed }) {
               x: panelX,
               scale: panelScale,
               opacity: panelOpacity,
-              willChange: 'transform, opacity',
             }
         }
         className={`relative z-10 col-span-5 ${isReversed ? 'order-1' : 'order-2'
@@ -268,7 +266,7 @@ export default function Projects() {
         style={
           reduced
             ? undefined
-            : { y: headingY, opacity: headingOpacity, willChange: 'transform, opacity' }
+            : { y: headingY, opacity: headingOpacity }
         }
         className="relative z-10 mb-16 font-['Preahvihear'] text-[40px] tracking-[0.02em] text-white"
       >

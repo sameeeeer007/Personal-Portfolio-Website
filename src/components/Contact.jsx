@@ -33,7 +33,7 @@ export default function Contact() {
       <div className="glass-panel max-w-[760px] rounded-[20px] p-9 sm:p-11">
         <motion.h2
           style={
-            reduced ? undefined : { y: headingY, opacity, willChange: 'transform, opacity' }
+            reduced ? undefined : { y: headingY, opacity }
           }
           className="font-['Preahvihear'] text-[28px] tracking-[0.02em] text-white"
         >
@@ -42,7 +42,7 @@ export default function Contact() {
 
         <motion.div
           style={
-            reduced ? undefined : { y: textY, opacity, willChange: 'transform, opacity' }
+            reduced ? undefined : { y: textY, opacity }
           }
         >
           {contact.subtitle && (
@@ -72,7 +72,7 @@ export default function Contact() {
 
         <motion.div
           style={
-            reduced ? undefined : { y: socialsY, opacity, willChange: 'transform, opacity' }
+            reduced ? undefined : { y: socialsY, opacity }
           }
           className="mt-8 flex items-center gap-6"
         >

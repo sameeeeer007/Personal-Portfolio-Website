@@ -40,11 +40,10 @@ function SkillCategoryCard({ category, reduced }) {
         reduced
           ? undefined
           : {
-              scale: cardScale,
-              y: cardY,
-              opacity: cardOpacity,
-              willChange: 'transform, opacity',
-            }
+            scale: cardScale,
+            y: cardY,
+            opacity: cardOpacity,
+          }
       }
       className="exp-card-surface group relative overflow-hidden rounded-[16px] border border-[#4f228d]/45 px-8 py-7 transition-colors duration-300 hover:border-[#9857d3]/60"
     >
@@ -63,10 +62,14 @@ function SkillCategoryCard({ category, reduced }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
       />
-      {/* Soft ambient purple corner glow */}
+      {/* Soft ambient purple corner glow (gradient, no live blur pass) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#7127ba]/18 blur-[60px] transition-opacity duration-500 group-hover:opacity-90"
+        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full transition-opacity duration-500 group-hover:opacity-90"
+        style={{
+          background:
+            'radial-gradient(circle at center, rgba(113, 39, 186, 0.24) 0%, rgba(113, 39, 186, 0.07) 48%, rgba(17, 7, 31, 0) 75%)',
+        }}
       />
 
       <div className="relative">
@@ -132,7 +135,7 @@ export default function Skills() {
         style={
           reduced
             ? undefined
-            : { y: taglineY, opacity: taglineOpacity, willChange: 'transform, opacity' }
+            : { y: taglineY, opacity: taglineOpacity }
         }
         className="relative z-10 text-center font-['Preahvihear']"
       >
