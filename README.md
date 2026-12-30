@@ -1,86 +1,39 @@
-# Sameer Raj — Personal Portfolio Website
+# Sameer Raj — Portfolio
 
-Personal portfolio website for **Sameer Raj**, B.Tech in Data Science & Engineering at Manipal Institute of Technology (MIT), Manipal — showcasing projects and experience across Artificial Intelligence, Generative AI, Machine Learning, Computer Vision, and Data Science.
+Hi, I'm Sameer Raj, a final-year B.Tech student in Data Science & Engineering at **Manipal Institute of Technology (MIT), Manipal**. This is the source code for my personal portfolio website, where I share my work in AI, Generative AI, Machine Learning, Computer Vision, and Data Analytics.
 
-## Features
+## What's Inside
 
-- **Floating Glassmorphic Navigation Bar:** Centered capsule navbar with active-section tracking and smooth anchor scrolling (`Home`, `Projects`, `Contact`).
-- **3-Part Hero Section:** Staggered blur-to-focus reveal for the intro and CTAs (`Explore my work` and `View Resume`), centered Memoji anchor with curved arrow, and an animated orbital nucleus graphic.
-- **Scroll-Linked Animations:** Reversible, GPU-friendly Framer Motion choreography (`useScroll` + `useTransform`) across sections, respecting `prefers-reduced-motion`.
-- **Global Cursor Spotlight:** Soft radial purple light source driven by GPU-composited `translate3d` (disabled automatically on touch devices and reduced-motion preferences).
-- **Work Experience:** Focused **SmartScore** (`AI Data Annotation Intern`) showcase card.
-- **Featured Projects:** Three alternating project showcases with overlapping glass description cards, tech stacks, custom logos, and GitHub links:
-  - **Apex Intelligence** — RAG-based knowledge & compliance auditing agent
-  - **Trading Decision Classification & Stock Price Forecasting**
-  - **Facial Emotion-Based Music Recommendation**
-- **Categorized Skills:** Six glossy category cards covering Programming Languages, AI & ML, Generative AI & NLP, Data Science & Big Data, Databases/Analytics/Visualization, and Backend & Development Tools.
-- **Contact & Résumé Download:** Direct links to GitHub, LinkedIn, email, and one-click local PDF résumé download (`public/Sameer_Raj_Resume.pdf`).
+- **Experience — SmartScore (AI Data Annotation Intern):** Worked on human-in-the-loop evaluation for AI-graded educational assessments, helping keep grading accuracy up to 94%.
+- **Featured Projects:**
+  - **Apex Intelligence** *(The Economic Times Hackathon Project)* — RAG-based knowledge and compliance auditing agent for engineering documentation using FastAPI, ChromaDB, Sentence Transformers, and Llama 3.3.
+  - **Trading Decision Classification & Stock Price Forecasting** — ML pipeline using Logistic Regression and Random Forest on technical indicators (92.68% classification accuracy). [GitHub](https://github.com/sameeeeer007/ML-based-trading-signal-and-stock-price-forecasting)
+  - **Facial Emotion-Based Music Recommendation** — Real-time CNN + OpenCV system combining emotion recognition (68% accuracy) with age and gender prediction (~94% accuracy). [GitHub](https://github.com/sameeeeer007/DL_Mode_classification)
+- **Skills:** Programming (Python, Java, C++, C, SQL, HTML, CSS), AI/ML, Generative AI & NLP, Big Data & Data Science (Spark, Hadoop, ETL, Pandas, NumPy), Databases & Analytics, and Backend/Dev Tools.
+- **Resume:** Available directly from the site via one-click PDF download (`public/Sameer_Raj_Resume.pdf`).
 
-## Tech Stack
+## Built With
 
-- **Framework:** React 19 (JavaScript / `.jsx`)
-- **Build Tool:** Vite 6
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Animations:** Framer Motion 12
-- **Icons:** Lucide React
-- **Fonts:** `Preahvihear`, `Plus Jakarta Sans`, `Poppins` (Google Fonts)
-- **Deployment Target:** Vercel
+React 19, Vite 6, Tailwind CSS v4, Framer Motion, and Lucide React.
 
-## Local Development
+All portfolio copy, links, experience, projects, and skills live in `src/data/portfolioData.js` so content updates stay separate from layout code.
+
+## Running Locally
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the local dev server (default: http://localhost:5173/)
 npm run dev
+```
 
-# Build for production
+To create a production build:
+
+```bash
 npm run build
-
-# Preview the production build locally
 npm run preview
 ```
 
-## Updating Portfolio Content
+## Contact
 
-All personal details, experience, project descriptions, tags, links, skills, and contact info are centralized in:
-
-```text
-src/data/portfolioData.js
-```
-
-To replace the résumé PDF, overwrite `public/Sameer_Raj_Resume.pdf`.
-
-## Project Structure
-
-```text
-├── index.html                  # Document title, SEO meta tags, favicon, Google Fonts
-├── package.json
-├── vite.config.js
-├── public/
-│   ├── favicon.png
-│   ├── Sameer_Raj_Resume.pdf
-│   └── assets/                 # Memoji, hero SVGs, and project logo assets
-└── src/
-    ├── main.jsx
-    ├── index.css               # Theme tokens, glassmorphism utilities, keyframes
-    ├── App.jsx
-    ├── data/
-    │   └── portfolioData.js    # Centralized portfolio data
-    └── components/
-        ├── Navbar.jsx
-        ├── Hero.jsx
-        ├── WorkExperience.jsx
-        ├── Projects.jsx
-        ├── Skills.jsx
-        ├── Contact.jsx
-        └── CursorSpotlight.jsx
-```
-
-## Deployment (Vercel)
-
-- **Framework Preset:** Vite
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Environment Variables:** None required
+- **Email:** sameerraj5005@gmail.com
+- **LinkedIn:** [linkedin.com/in/sameer-raj-753967286](https://www.linkedin.com/in/sameer-raj-753967286/)
+- **GitHub:** [github.com/sameeeeer007](https://github.com/sameeeeer007)
