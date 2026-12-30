@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WorkExperience from './components/WorkExperience';
@@ -20,6 +21,7 @@ export default function App() {
           <Skills />
         </main>
         <Contact />
+        <SpeedInsights />
       </div>
     </MotionConfig>
   );
