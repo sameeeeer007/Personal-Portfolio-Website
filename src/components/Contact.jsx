@@ -45,7 +45,12 @@ export default function Contact() {
             reduced ? undefined : { y: textY, opacity, willChange: 'transform, opacity' }
           }
         >
-          <p className="mt-10 font-['Preahvihear'] text-[15px] leading-[1.85] tracking-[0.02em] text-white/90">
+          {contact.subtitle && (
+            <p className="mt-5 font-['Poppins'] text-[16px] font-semibold tracking-[0.01em] text-white/95">
+              {contact.subtitle}
+            </p>
+          )}
+          <p className="mt-4 font-['Preahvihear'] text-[15px] leading-[1.85] tracking-[0.02em] text-white/90">
             {contact.description}
           </p>
 
@@ -74,12 +79,13 @@ export default function Contact() {
           {contact.socials.map((social) => {
             const Icon = socialIconMap[social.key] || Mail;
 
+            const isMailto = social.url.startsWith('mailto:');
+
             return social.url ? (
               <a
                 key={social.key}
                 href={social.url}
-                target="_blank"
-                rel="noreferrer"
+                {...(isMailto ? {} : { target: '_blank', rel: 'noreferrer' })}
                 aria-label={social.label}
                 className="text-white/85 transition-colors duration-200 hover:text-[#a362ff]"
               >
@@ -95,6 +101,14 @@ export default function Contact() {
               </span>
             );
           })}
+
+          <a
+            href={portfolioData.resumeDownloadUrl}
+            download="Sameer_Raj_Resume.pdf"
+            className="font-['Preahvihear'] text-[15px] tracking-[0.02em] text-white/85 underline decoration-white/30 underline-offset-4 transition-colors duration-200 hover:text-[#a362ff] hover:decoration-[#a362ff]"
+          >
+            Resume
+          </a>
         </motion.div>
       </div>
     </footer>

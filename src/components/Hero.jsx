@@ -302,9 +302,8 @@ export default function Hero() {
 
             <motion.a
               {...revealProps(5)}
-              href={portfolioData.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={portfolioData.resumeDownloadUrl}
+              download="Sameer_Raj_Resume.pdf"
               className="glossy-cta-secondary group inline-flex items-center justify-between gap-2.5 rounded-[11px] px-5 py-2.5 font-['Plus_Jakarta_Sans'] text-[13px] font-semibold tracking-[0.01em] text-[#f3e8ff] transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span className="relative z-10">View Resume</span>

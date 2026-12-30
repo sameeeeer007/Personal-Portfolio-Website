@@ -22,7 +22,6 @@ export default function WorkExperience() {
   const cardOpacity = useTransform(scrollYProgress, [0, 0.26, 0.78, 1], [0.12, 1, 1, 0.14]);
   const topBarScaleX = useTransform(scrollYProgress, [0.1, 0.45, 0.85], [0.2, 1, 0.35]);
   const iconY = useTransform(scrollYProgress, [0, 0.42, 0.85, 1], [28, 0, -6, -24]);
-  const badgeX = useTransform(scrollYProgress, [0, 0.38, 0.85], [30, 0, -10]);
 
   return (
     <section
